@@ -7,13 +7,14 @@ export default function AuthPage() {
   const [isActive, setIsActive] = useState(false);
 
   const [loginData, setLoginData] = useState({
-    email: "",
+    username: "",
     password: ""
   });
 
   const [signupData, setSignupData] = useState({
     username: "",
     email: "",
+    phone: "",
     password: "",
     name: "",
     licenseNumber: "",
@@ -62,7 +63,7 @@ export default function AuthPage() {
     try {
 
       const res = await axios.post(
-        "http://localhost:5000/api/doctors/signup",
+        "http://localhost:4444/doctors/signup",
         signupData
       );
 
@@ -115,6 +116,14 @@ export default function AuthPage() {
             />
 
             <input
+              type="int"
+              name="phone"
+              placeholder="Phone Number"
+              onChange={handleSignupChange}
+              required
+            />
+
+            <input
               type="text"
               name="licenseNumber"
               placeholder="License Number"
@@ -153,9 +162,9 @@ export default function AuthPage() {
             <h2>Doctor Login</h2>
 
             <input
-              type="email"
-              name="email"
-              placeholder="Email"
+              type="text"
+              name="username"
+              placeholder="Username"
               onChange={handleLoginChange}
               required
             />

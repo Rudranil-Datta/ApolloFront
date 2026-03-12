@@ -37,7 +37,7 @@ export default function PatientAuth() {
 
     try {
       await axios.post(
-        "http://localhost:4444/api/patients/signup",
+        "http://localhost:4444/patients/signup",
         signupData
       );
 
